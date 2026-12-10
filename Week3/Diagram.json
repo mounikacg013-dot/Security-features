@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Mounika",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -338, "left": -13.6, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -270,
+      "left": 260,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -120, "left": 250, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledRed", "top": -110, "left": 420, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -110,
+      "left": 480,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -30,
+      "left": 405,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -30,
+      "left": 465,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -120,
+      "left": 540,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "keypad1:R1", "uno:9", "green", [] ],
+    [ "keypad1:R2", "uno:8", "green", [] ],
+    [ "keypad1:R3", "uno:7", "green", [] ],
+    [ "keypad1:R4", "uno:6", "green", [] ],
+    [ "keypad1:C1", "uno:5", "blue", [] ],
+    [ "keypad1:C2", "uno:4", "blue", [] ],
+    [ "keypad1:C3", "uno:3", "blue", [] ],
+    [ "keypad1:C4", "uno:2", "blue", [] ],
+    [ "lcd1:GND", "uno:GND.2", "black", [] ],
+    [ "lcd1:VCC", "uno:5V", "red", [] ],
+    [ "lcd1:SDA", "uno:A4", "green", [] ],
+    [ "lcd1:SCL", "uno:A5", "purple", [] ],
+    [ "servo1:PWM", "uno:10", "orange", [] ],
+    [ "servo1:V+", "uno:5V", "red", [] ],
+    [ "servo1:GND", "uno:GND.2", "black", [] ],
+    [ "uno:11", "r1:1", "red", [] ],
+    [ "r1:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "uno:GND.1", "black", [] ],
+    [ "uno:12", "r2:1", "green", [] ],
+    [ "r2:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "uno:GND.1", "black", [] ],
+    [ "uno:13", "bz1:2", "purple", [] ],
+    [ "bz1:1", "uno:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
